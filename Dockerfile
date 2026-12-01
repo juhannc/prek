@@ -25,12 +25,13 @@ RUN set -eux; \
             apt-get install --no-install-recommends -y \
                 build-essential \
                 pkg-config; \
-            curl --proto '=https' --tlsv1.2 -LsSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-host "${rust_host}" --default-toolchain 1.96.0; \
-            curl --proto '=https' --tlsv1.2 -fLsS -o /tmp/prek-source.tar.gz https://github.com/j178/prek/archive/refs/heads/master.tar.gz; \
-            tar -xzf /tmp/prek-source.tar.gz -C /tmp; \
-            /root/.cargo/bin/cargo install --locked --path /tmp/prek-master/crates/prek --bin prek; \
+            curl --proto '=https' --tlsv1.2 -LsSf https://sh.rustup.rs | sh -s -- -y --profile minimal --default-host "${rust_host}" --default-toolchain stable; \
+            curl --proto '=https' --tlsv1.2 -fLsS -o /tmp/prek-source.tar.gz https://github.com/j178/prek/archive/refs/heads/main.tar.gz; \
+            mkdir -p /tmp/prek-source; \
+            tar -xzf /tmp/prek-source.tar.gz --strip-components=1 -C /tmp/prek-source; \
+            /root/.cargo/bin/cargo install --locked --path /tmp/prek-source/crates/prek --bin prek; \
             mv /root/.cargo/bin/prek /usr/bin/prek; \
-            rm -rf /tmp/prek-master /tmp/prek-source.tar.gz; \
+            rm -rf /tmp/prek-source /tmp/prek-source.tar.gz; \
             apt-get purge -y --auto-remove \
                 build-essential \
                 pkg-config; \
