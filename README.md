@@ -17,18 +17,20 @@ Available on [GitHub Container Registry](https://ghcr.io/juhannc/prek).
 | Image       | GitHub Container Registry        |
 | ----------- | -------------------------------- |
 | `latest`    | `ghcr.io/juhannc/prek:latest`    |
+| `3.15`      | `ghcr.io/juhannc/prek:3.15`      |
+| `3.15-slim` | `ghcr.io/juhannc/prek:3.15-slim` |
+| `3.14`      | `ghcr.io/juhannc/prek:3.14`      |
+| `3.14-slim` | `ghcr.io/juhannc/prek:3.14-slim` |
 | `3.13`      | `ghcr.io/juhannc/prek:3.13`      |
 | `3.13-slim` | `ghcr.io/juhannc/prek:3.13-slim` |
 | `3.12`      | `ghcr.io/juhannc/prek:3.12`      |
 | `3.12-slim` | `ghcr.io/juhannc/prek:3.12-slim` |
 | `3.11`      | `ghcr.io/juhannc/prek:3.11`      |
 | `3.11-slim` | `ghcr.io/juhannc/prek:3.11-slim` |
-| `3.10`      | `ghcr.io/juhannc/prek:3.10`      |
-| `3.10-slim` | `ghcr.io/juhannc/prek:3.10-slim` |
 
 Each image is published as a multi-architecture manifest for:
 
 - `linux/amd64`
 - `linux/arm64`
-- `linux/arm/v7`
-- `linux/386`
+
+Python 3.10 images are deprecated and will no longer be rebuilt.
